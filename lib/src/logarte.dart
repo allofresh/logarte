@@ -89,30 +89,34 @@ class Logarte {
     bool write = true,
   }) {
     try {
-      _log(
-        '[${request.method}] URL: ${request.url}',
-        write: write,
-      );
-      _log(
-        'HEADERS: ${request.headers.prettyJson}',
-        write: write,
-      );
-      _log(
-        'BODY: ${request.body.prettyJson}',
-        write: write,
-      );
-      _log(
-        'STATUS CODE: ${response.statusCode}',
-        write: write,
-      );
-      _log(
-        'RESPONSE HEADERS: ${response.headers.prettyJson}',
-        write: write,
-      );
-      _log(
-        'RESPONSE BODY: ${response.body.prettyJson}',
-        write: write,
-      );
+      // Formatting a large body blocks the main thread, so it is done only when
+      // the text is used.
+      if (write || !disableDebugConsoleLogs) {
+        _log(
+          '[${request.method}] URL: ${request.url}',
+          write: write,
+        );
+        _log(
+          'HEADERS: ${request.headers.prettyJson}',
+          write: write,
+        );
+        _log(
+          'BODY: ${request.body.prettyJson}',
+          write: write,
+        );
+        _log(
+          'STATUS CODE: ${response.statusCode}',
+          write: write,
+        );
+        _log(
+          'RESPONSE HEADERS: ${response.headers.prettyJson}',
+          write: write,
+        );
+        _log(
+          'RESPONSE BODY: ${response.body.prettyJson}',
+          write: write,
+        );
+      }
 
       _add(
         NetworkLogarteEntry(

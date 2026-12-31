@@ -1,3 +1,7 @@
+## 1.3.2
+
+* Format the headers and bodies of a network call only when the console output or the text log uses them
+
 ## 1.3.1
 
 * Add support for `FormData` on POST with multipart payload body
